@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="The Tortoise and the Hare cover illustration">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#BDE6FF"/>
+      <stop offset="100%" stop-color="#EAF7FF"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8FD974"/>
+      <stop offset="100%" stop-color="#5EB850"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#sky)"/>
+  <!-- Sun -->
+  <circle cx="690" cy="86" r="46" fill="#FFD95A"/>
+  <circle cx="690" cy="86" r="58" fill="#FFD95A" opacity="0.28"/>
+  <!-- Clouds -->
+  <g fill="#FFFFFF" opacity="0.92">
+    <ellipse cx="160" cy="95" rx="52" ry="26"/>
+    <ellipse cx="195" cy="85" rx="38" ry="24"/>
+    <ellipse cx="128" cy="98" rx="34" ry="20"/>
+    <ellipse cx="440" cy="70" rx="46" ry="22"/>
+    <ellipse cx="475" cy="65" rx="32" ry="20"/>
+  </g>
+  <!-- Hills -->
+  <path d="M0,330 Q200,250 430,310 T800,290 L800,480 L0,480 Z" fill="#A9E38B"/>
+  <path d="M0,350 Q260,300 520,345 T800,330 L800,480 L0,480 Z" fill="url(#hill)"/>
+  <!-- Path -->
+  <path d="M90,480 Q280,395 450,395 T760,355 L800,385 Q580,435 450,435 T195,480 Z" fill="#F5D7A1"/>
+  <!-- Flowers -->
+  <g>
+    <circle cx="110" cy="405" r="7" fill="#FF7B89"/><circle cx="110" cy="405" r="3" fill="#FFE066"/>
+    <circle cx="680" cy="410" r="8" fill="#FF9F43"/><circle cx="680" cy="410" r="3.5" fill="#FFF3B0"/>
+    <circle cx="620" cy="438" r="6" fill="#FF7B89"/><circle cx="620" cy="438" r="2.5" fill="#FFE066"/>
+  </g>
+  <!-- Hare -->
+  <g transform="translate(220,210)">
+    <!-- Ears -->
+    <ellipse cx="46" cy="-12" rx="14" ry="44" transform="rotate(-10 46 -12)" fill="#E6B89C" stroke="#8C5E45" stroke-width="4"/>
+    <ellipse cx="46" cy="-12" rx="7" ry="30" transform="rotate(-10 46 -12)" fill="#F9C6C9"/>
+    <ellipse cx="78" cy="-14" rx="14" ry="44" transform="rotate(12 78 -14)" fill="#E6B89C" stroke="#8C5E45" stroke-width="4"/>
+    <ellipse cx="78" cy="-14" rx="7" ry="30" transform="rotate(12 78 -14)" fill="#F9C6C9"/>
+    <!-- Body -->
+    <ellipse cx="62" cy="122" rx="44" ry="54" fill="#E6B89C" stroke="#8C5E45" stroke-width="4"/>
+    <ellipse cx="62" cy="128" rx="26" ry="38" fill="#FFF3E6"/>
+    <!-- Tail -->
+    <circle cx="16" cy="146" r="16" fill="#FFFFFF" stroke="#8C5E45" stroke-width="3"/>
+    <!-- Head -->
+    <circle cx="64" cy="48" r="36" fill="#E6B89C" stroke="#8C5E45" stroke-width="4"/>
+    <circle cx="52" cy="42" r="5" fill="#2D2424"/>
+    <circle cx="77" cy="42" r="5" fill="#2D2424"/>
+    <circle cx="54" cy="40" r="1.8" fill="#FFFFFF"/>
+    <circle cx="79" cy="40" r="1.8" fill="#FFFFFF"/>
+    <ellipse cx="65" cy="54" rx="5" ry="3.5" fill="#FF7B89"/>
+    <path d="M56,62 Q65,70 74,62" fill="none" stroke="#8C5E45" stroke-width="3" stroke-linecap="round"/>
+    <!-- Cheeks -->
+    <circle cx="42" cy="54" r="6" fill="#FF9AA2" opacity="0.55"/>
+    <circle cx="87" cy="54" r="6" fill="#FF9AA2" opacity="0.55"/>
+    <!-- Feet -->
+    <ellipse cx="42" cy="176" rx="20" ry="10" fill="#E6B89C" stroke="#8C5E45" stroke-width="4"/>
+    <ellipse cx="84" cy="176" rx="20" ry="10" fill="#E6B89C" stroke="#8C5E45" stroke-width="4"/>
+  </g>
+  <!-- Tortoise -->
+  <g transform="translate(445,278)">
+    <!-- Legs -->
+    <rect x="24" y="84" width="22" height="28" rx="10" fill="#7AC76B" stroke="#3E6E36" stroke-width="4"/>
+    <rect x="92" y="84" width="22" height="28" rx="10" fill="#7AC76B" stroke="#3E6E36" stroke-width="4"/>
+    <!-- Shell -->
+    <path d="M10,88 C10,25 130,25 130,88 Z" fill="#D98A3C" stroke="#6E4219" stroke-width="4"/>
+    <path d="M26,86 C26,42 114,42 114,86" fill="none" stroke="#F4C06A" stroke-width="4"/>
+    <circle cx="70" cy="54" r="14" fill="#F4C06A" opacity="0.8"/>
+    <circle cx="44" cy="70" r="10" fill="#F4C06A" opacity="0.7"/>
+    <circle cx="96" cy="70" r="10" fill="#F4C06A" opacity="0.7"/>
+    <!-- Head -->
+    <path d="M122,74 Q165,55 170,74 Q172,96 140,94 L120,88 Z" fill="#88D678" stroke="#3E6E36" stroke-width="4"/>
+    <circle cx="152" cy="70" r="4.5" fill="#2D2424"/>
+    <circle cx="153.5" cy="68.5" r="1.6" fill="#FFFFFF"/>
+    <path d="M144,83 Q155,89 164,82" fill="none" stroke="#3E6E36" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

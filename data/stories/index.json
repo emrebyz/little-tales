@@ -1,0 +1,58 @@
+{
+  "stories": [
+    {
+      "id": "the-tortoise-and-the-hare",
+      "title": {
+        "en": "The Tortoise and the Hare",
+        "tr": "Kaplumbağa ile Tavşan"
+      },
+      "level": "Pre-A1",
+      "duration": "3 dk",
+      "wordCount": 13,
+      "coverImage": "assets/images/tortoise-hare/cover.svg",
+      "badge": {
+        "id": "steady-explorer",
+        "titleTr": "Sabırlı Kaşif",
+        "icon": "🐢"
+      },
+      "status": "ready",
+      "dataPath": "data/stories/the-tortoise-and-the-hare.json"
+    },
+    {
+      "id": "the-lion-and-the-mouse",
+      "title": {
+        "en": "The Lion and the Mouse",
+        "tr": "Aslan ile Fare"
+      },
+      "level": "Pre-A1",
+      "duration": "3 dk",
+      "wordCount": 12,
+      "coverImage": "",
+      "emoji": "🦁",
+      "badge": {
+        "id": "kind-helper",
+        "titleTr": "İyilik Dostu",
+        "icon": "🐭"
+      },
+      "status": "coming-soon"
+    },
+    {
+      "id": "little-red-riding-hood",
+      "title": {
+        "en": "Little Red Riding Hood",
+        "tr": "Kırmızı Başlıklı Kız"
+      },
+      "level": "Pre-A1",
+      "duration": "4 dk",
+      "wordCount": 14,
+      "coverImage": "",
+      "emoji": "🧣",
+      "badge": {
+        "id": "forest-reader",
+        "titleTr": "Orman Kaşifi",
+        "icon": "🌲"
+      },
+      "status": "coming-soon"
+    }
+  ]
+}

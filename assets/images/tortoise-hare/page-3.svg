@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" role="img" aria-label="The Hare sleeps under a tree while the Tortoise keeps going">
+  <rect width="800" height="480" fill="#D4EEFF"/>
+  <circle cx="130" cy="86" r="40" fill="#FFE066"/>
+  <path d="M0,310 Q250,265 550,305 T800,295 L800,480 L0,480 Z" fill="#89D670"/>
+  <rect x="0" y="345" width="800" height="135" fill="#F2D49B"/>
+  <!-- Shady Tree -->
+  <g transform="translate(150,90)">
+    <rect x="65" y="135" width="42" height="125" rx="10" fill="#9A6642"/>
+    <circle cx="85" cy="95" r="82" fill="#4BA850"/>
+    <circle cx="34" cy="118" r="54" fill="#5CBF60"/>
+    <circle cx="136" cy="118" r="54" fill="#5CBF60"/>
+    <circle cx="85" cy="52" r="58" fill="#6CD070"/>
+  </g>
+  <!-- Sleeping Hare under tree -->
+  <g transform="translate(225,275)">
+    <ellipse cx="65" cy="60" rx="58" ry="30" fill="#E6B89C" stroke="#8C5E45" stroke-width="4"/>
+    <circle cx="122" cy="46" r="28" fill="#E6B89C" stroke="#8C5E45" stroke-width="4"/>
+    <ellipse cx="102" cy="18" rx="28" ry="10" transform="rotate(-15 102 18)" fill="#E6B89C" stroke="#8C5E45" stroke-width="4"/>
+    <!-- Closed happy sleep eyes -->
+    <path d="M112,46 Q118,52 124,46" fill="none" stroke="#5A3A28" stroke-width="3" stroke-linecap="round"/>
+    <path d="M129,46 Q135,52 141,46" fill="none" stroke="#5A3A28" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="8" cy="56" r="12" fill="#FFFFFF" stroke="#8C5E45" stroke-width="3"/>
+    <!-- Zzz -->
+    <text x="150" y="12" font-family="Arial, sans-serif" font-weight="800" font-size="24" fill="#5B8DEF">Z</text>
+    <text x="172" y="-8" font-family="Arial, sans-serif" font-weight="800" font-size="30" fill="#5B8DEF">z</text>
+    <text x="196" y="-28" font-family="Arial, sans-serif" font-weight="800" font-size="34" fill="#5B8DEF">z</text>
+  </g>
+  <!-- Happy Tortoise walking ahead on path -->
+  <g transform="translate(500,330)">
+    <rect x="22" y="72" width="20" height="24" rx="9" fill="#7AC76B" stroke="#3E6E36" stroke-width="4"/>
+    <rect x="82" y="72" width="20" height="24" rx="9" fill="#7AC76B" stroke="#3E6E36" stroke-width="4"/>
+    <path d="M10,76 C10,18 118,18 118,76 Z" fill="#D98A3C" stroke="#6E4219" stroke-width="4"/>
+    <circle cx="64" cy="46" r="13" fill="#F4C06A"/>
+    <path d="M112,62 Q150,48 154,64 Q155,83 128,82 L110,76 Z" fill="#88D678" stroke="#3E6E36" stroke-width="4"/>
+    <circle cx="138" cy="60" r="4" fill="#2D2424"/>
+    <path d="M132,72 Q142,78 149,71" fill="none" stroke="#3E6E36" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
