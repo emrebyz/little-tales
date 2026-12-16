@@ -6,242 +6,53 @@
   <title>Little Tales — 1. Sınıf İngilizce Hikayeler</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <div class="app-shell">
     <!-- ==================== VIEW 1: LIBRARY (HOME) ==================== -->
     <section id="view-library" class="view view--active" aria-label="Masal Kitaplığı">
-      <header class="topbar topbar--home">
+      <header class="topbar">
         <div class="brand">
-          <span class="brand__logo" aria-hidden="true">📖</span>
-          <div>
-            <h1 class="brand__title">Little Tales</h1>
-            <p class="brand__subtitle">1. Sınıf İngilizce Hikayeler · Kaygısız Keşif</p>
-          </div>
+          <span class="brand__icon" aria-hidden="true">📖</span>
+          <h1 class="brand__title">Little Tales</h1>
         </div>
-        <div class="stats-pill-group" aria-label="İlerleme Özeti">
-          <div class="stat-pill" id="home-words-stat">
-            <span aria-hidden="true">✨</span>
-            <span><strong id="discovered-count">0</strong> / <span id="total-words-count">13</span> Kelime</span>
-          </div>
-          <div class="stat-pill stat-pill--gold" id="home-badges-stat">
-            <span aria-hidden="true">🏅</span>
-            <span><strong id="badges-count">0</strong> Rozet</span>
-          </div>
-        </div>
+        <button type="button" id="random-story-btn" class="btn btn--soft">
+          <span aria-hidden="true">🎲</span> Random Story
+        </button>
       </header>
 
       <main class="library-main">
-        <div class="welcome-banner">
-          <div class="welcome-banner__text">
-            <span class="pill-tag">Pre-A1 · 6–7 Yaş</span>
-            <h2>Tanıdık Masallarla İlk İngilizce Adımlar</h2>
-            <p>Sınav yok, süre yok, çeviri telaşı yok. Dinle, resimlere dokun ve hikayeyi birlikte keşfet.</p>
-          </div>
-          <button type="button" id="toggle-pedagogy-btn" class="btn btn--soft" aria-expanded="false" aria-controls="pedagogy-panel">
-            <span aria-hidden="true">👨‍👩‍👧</span> Veli Rehberi
-          </button>
-        </div>
-
-        <aside id="pedagogy-panel" class="parent-guide-card" hidden>
-          <h3>Ebeveynler İçin 3 Altın Kural</h3>
-          <div class="guide-grid">
-            <div class="guide-item">
-              <span class="guide-item__icon" aria-hidden="true">🖼️</span>
-              <div>
-                <strong>Görsel + Ses Önceliği</strong>
-                <p>Okuma ekranında Türkçe çeviri gösterilmez; çocuk anlamı resimden ve sesten sezgisel yakalar.</p>
-              </div>
-            </div>
-            <div class="guide-item">
-              <span class="guide-item__icon" aria-hidden="true">💡</span>
-              <div>
-                <strong>Veli İpucu Çekmecesi</strong>
-                <p>İngilizce bilmeseniz bile her sayfadaki "Veliler İçin İpucu" butonuyla Türkçe rehberlik görebilirsiniz.</p>
-              </div>
-            </div>
-            <div class="guide-item">
-              <span class="guide-item__icon" aria-hidden="true">🐢</span>
-              <div>
-                <strong>Yavaş Ses Seçeneği</strong>
-                <p>Okuma sırasında "Yavaş" modu açarak kelimelerin tane tane telaffuz edilmesini sağlayabilirsiniz.</p>
-              </div>
-            </div>
-          </div>
-        </aside>
-
-        <section aria-labelledby="shelf-heading">
-          <div class="section-header">
-            <h2 id="shelf-heading">Masal Rafı</h2>
-            <span class="section-hint">Başlamak için bir masala dokun</span>
-          </div>
-          <div id="story-grid" class="story-grid">
-            <!-- Populated by app.js -->
-          </div>
-        </section>
-
-        <section id="badges-shelf" class="badges-shelf" aria-labelledby="badges-heading">
-          <div class="section-header">
-            <h2 id="badges-heading">Masal Rozetlerin</h2>
-            <button type="button" id="reset-progress-btn" class="btn-link" title="Yerel ilerlemeyi sıfırla">İlerlemeyi Sıfırla</button>
-          </div>
-          <div id="badges-list" class="badges-list">
-            <!-- Populated by app.js -->
-          </div>
-        </section>
+        <h2 class="library-heading">Pick a story to listen</h2>
+        <div id="story-grid" class="story-grid" aria-label="Hikaye kartları"></div>
       </main>
     </section>
 
     <!-- ==================== VIEW 2: STORY READER ==================== -->
-    <section id="view-reader" class="view" aria-label="Hikaye Okuma Ekranı" hidden>
-      <header class="topbar topbar--reader">
-        <button type="button" id="back-to-library-btn" class="btn btn--ghost" aria-label="Kitaplığa Dön">
-          <span aria-hidden="true">←</span> Kitaplık
+    <section id="view-reader" class="view" hidden aria-label="Hikaye Okuma Ekranı">
+      <header class="topbar">
+        <button type="button" id="back-to-library-btn" class="btn btn--ghost back-btn" aria-label="Kitaplığa Dön">
+          <span aria-hidden="true">&lt;</span> Library
         </button>
-
-        <div class="progress-stars" id="reader-progress" aria-label="Sayfa İlerlemesi">
-          <!-- Stars injected by app.js -->
-        </div>
-
-        <div class="reader-controls">
-          <div class="speed-segmented" role="group" aria-label="Okuma Hızı">
-            <button type="button" id="speed-slow-btn" class="speed-segmented__btn" data-speed="slow" aria-pressed="true">
-              <span aria-hidden="true">🐢</span> Yavaş
-            </button>
-            <button type="button" id="speed-normal-btn" class="speed-segmented__btn" data-speed="normal" aria-pressed="false">
-              <span aria-hidden="true">🐇</span> Normal
-            </button>
-          </div>
-          <button type="button" id="parent-tip-btn" class="btn btn--amber" aria-expanded="false" aria-controls="parent-tip-drawer">
-            <span aria-hidden="true">💡</span> Veliler İçin İpucu
-          </button>
-        </div>
+        <h1 id="reader-story-title" class="reader-title"></h1>
       </header>
-
-      <!-- Collapsible Parent Scaffolding Drawer (Anti-Translation Trap) -->
-      <aside id="parent-tip-drawer" class="parent-drawer" hidden>
-        <div class="parent-drawer__inner">
-          <div class="parent-drawer__header">
-            <h3><span aria-hidden="true">👨‍👩‍👧</span> Veliler İçin Türkçe İpucu</h3>
-            <button type="button" id="close-parent-tip-btn" class="btn-close" aria-label="İpucunu Kapat">✕</button>
-          </div>
-          <div class="parent-drawer__grid">
-            <div class="parent-drawer__block">
-              <span class="label-mini">Sahne Özeti</span>
-              <p id="parent-scene-summary"></p>
-            </div>
-            <div class="parent-drawer__block">
-              <span class="label-mini">Çocukla Ne Konuşabilirim?</span>
-              <p id="parent-tip-text"></p>
-            </div>
-            <div class="parent-drawer__block">
-              <span class="label-mini">Bu Sayfanın Kelimeleri</span>
-              <ul id="parent-word-glossary" class="glossary-list"></ul>
-            </div>
-            <div class="parent-drawer__block">
-              <span class="label-mini">Anlatıcı Sesi (İngilizce)</span>
-              <select id="voice-select" class="voice-select" aria-label="Anlatıcı Sesi Seçimi"></select>
-              <p id="voice-quality-note" class="voice-note"></p>
-            </div>
-          </div>
-        </div>
-      </aside>
 
       <main class="reader-stage">
-        <div class="story-card">
-          <div class="story-card__visual">
-            <div class="story-illustration-frame">
-              <img id="page-image" src="" alt="" class="story-illustration">
-            </div>
-            <div class="story-visual-actions">
-              <button type="button" id="listen-page-btn" class="btn-play-scene" aria-label="Bu sayfayı dinle">
-                <span class="btn-play-scene__icon" aria-hidden="true">🔊</span>
-                <span>Sayfayı Dinle</span>
-              </button>
-            </div>
+        <div class="story-stage">
+          <div class="story-frame">
+            <img id="page-image" src="" alt="" class="story-image">
           </div>
-
-          <div class="story-card__content">
-            <div class="story-title-mini" id="reader-story-title"></div>
-            <div id="sentences-list" class="sentences-list" aria-live="polite">
-              <!-- Sentences injected by app.js -->
-            </div>
-
-            <div class="words-section">
-              <div class="words-section__header">
-                <span>Dokun ve Dinle · Mini Kelimeler</span>
-              </div>
-              <div id="words-grid" class="words-grid">
-                <!-- Word cards injected by app.js -->
-              </div>
-            </div>
-          </div>
-        </div>
-      </main>
-
-      <footer class="reader-footer">
-        <button type="button" id="prev-page-btn" class="btn btn--nav" aria-label="Önceki Sayfa">
-          <span aria-hidden="true">←</span> Önceki
-        </button>
-        <span id="page-counter" class="page-counter">Sayfa 1 / 4</span>
-        <button type="button" id="next-page-btn" class="btn btn--primary btn--nav" aria-label="Sonraki Sayfa">
-          <span id="next-page-label">Sonraki</span> <span aria-hidden="true">→</span>
-        </button>
-      </footer>
-    </section>
-
-    <!-- ==================== VIEW 3: END ACTIVITY & CELEBRATION ==================== -->
-    <section id="view-activity" class="view" aria-label="Hikaye Sonu Etkinliği" hidden>
-      <header class="topbar topbar--reader">
-        <button type="button" id="activity-back-btn" class="btn btn--ghost">
-          <span aria-hidden="true">←</span> Masalı Tekrar Oku
-        </button>
-        <div class="progress-stars" id="activity-progress" aria-label="Etkinlik İlerlemesi"></div>
-        <button type="button" id="activity-home-btn" class="btn btn--soft">Kitaplık</button>
-      </header>
-
-      <main class="activity-main">
-        <!-- Activity Question Card -->
-        <div id="activity-stage" class="activity-card">
-          <span class="pill-tag pill-tag--mint">Kaygısız Keşif · Dinle ve Seç</span>
-          <h2 id="activity-prompt" class="activity-prompt">Sesi dinle ve doğru resmi seç!</h2>
-
-          <div class="activity-audio-box">
-            <button type="button" id="activity-listen-btn" class="btn-listen-big">
-              <span aria-hidden="true">🔊</span>
-              <span id="activity-listen-label">Kelimeyi Dinle</span>
-            </button>
-            <p class="activity-word-hint" id="activity-word-hint" aria-live="polite"></p>
-          </div>
-
-          <div id="activity-options" class="activity-options" role="group" aria-label="Resim Seçenekleri">
-            <!-- 4 image cards injected by app.js -->
-          </div>
-
-          <div id="activity-feedback" class="activity-feedback" aria-live="polite"></div>
+          <div id="page-text" class="page-text"></div>
+          <button type="button" id="listen-btn" class="btn btn--primary listen-btn">
+            <span aria-hidden="true">🔊</span> Listen
+          </button>
         </div>
 
-        <!-- Celebration Card -->
-        <div id="celebration-stage" class="celebration-card" hidden>
-          <div class="celebration-confetti" aria-hidden="true">🎉 🌟 ✨</div>
-          <div class="celebration-badge" id="celebration-badge-icon">🐢</div>
-          <h2>Harika İş Çıkardın!</h2>
-          <p class="celebration-subtitle">
-            <strong id="celebration-story-name">The Tortoise and the Hare</strong> masalını tamamladın ve
-            <span class="badge-chip" id="celebration-badge-title">Sabırlı Kaşif</span> rozetini kazandın!
-          </p>
-
-          <div class="celebration-summary">
-            <div class="summary-pill">⭐ 4 / 4 Sayfa Okundu</div>
-            <div class="summary-pill" id="celebration-words-pill">✨ Kelimeler Keşfedildi</div>
-          </div>
-
-          <div class="celebration-actions">
-            <button type="button" id="replay-story-btn" class="btn btn--soft btn--lg">Masalı Tekrar Dinle</button>
-            <button type="button" id="finish-to-home-btn" class="btn btn--primary btn--lg">Kitaplığa Dön →</button>
-          </div>
+        <div class="reader-nav">
+          <button type="button" id="prev-page-btn" class="nav-arrow" aria-label="Önceki Sayfa">&lt;</button>
+          <span id="page-indicator" class="page-indicator">Page 1 of 4</span>
+          <button type="button" id="next-page-btn" class="nav-arrow" aria-label="Sonraku Sayfa">&gt;</button>
         </div>
       </main>
     </section>
@@ -249,7 +60,6 @@
 
   <script src="data/stories-bundle.js"></script>
   <script src="js/audio.js"></script>
-  <script src="js/storage.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
