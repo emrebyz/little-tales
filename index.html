@@ -3,63 +3,170 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Little Tales — 1. Sınıf İngilizce Hikayeler</title>
+  <title>Little Tales — Kids Story Kiosk</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <div class="app-shell">
-    <!-- ==================== VIEW 1: LIBRARY (HOME) ==================== -->
-    <section id="view-library" class="view view--active" aria-label="Masal Kitaplığı">
-      <header class="topbar">
+    <!-- ==================== VIEW 1: KIOSK LIBRARY ==================== -->
+    <section id="view-library" class="view view--active" aria-label="Story Library">
+      <header class="kiosk-header">
         <div class="brand">
-          <span class="brand__icon" aria-hidden="true">📖</span>
-          <h1 class="brand__title">Little Tales</h1>
+          <span class="brand__logo" aria-hidden="true">📖</span>
+          <div>
+            <h1 class="brand__title">Little Tales</h1>
+            <p class="brand__subtitle">Tap a story to read &amp; listen</p>
+          </div>
         </div>
-        <button type="button" id="random-story-btn" class="btn btn--soft">
+        <button type="button" id="random-story-btn" class="btn btn--pastel-mint">
           <span aria-hidden="true">🎲</span> Random Story
         </button>
       </header>
 
       <main class="library-main">
-        <h2 class="library-heading">Pick a story to listen</h2>
-        <div id="story-grid" class="story-grid" aria-label="Hikaye kartları"></div>
+        <div id="story-grid" class="story-grid" aria-live="polite">
+          <!-- Story cards populated by app.js -->
+        </div>
       </main>
     </section>
 
-    <!-- ==================== VIEW 2: STORY READER ==================== -->
-    <section id="view-reader" class="view" hidden aria-label="Hikaye Okuma Ekranı">
-      <header class="topbar">
-        <button type="button" id="back-to-library-btn" class="btn btn--ghost back-btn" aria-label="Kitaplığa Dön">
+    <!-- ==================== VIEW 2: KIOSK READER ==================== -->
+    <section id="view-reader" class="view" aria-label="Story Reader" hidden>
+      <header class="reader-topbar">
+        <button type="button" id="back-to-library-btn" class="btn btn--soft">
           <span aria-hidden="true">&lt;</span> Library
         </button>
-        <h1 id="reader-story-title" class="reader-title"></h1>
+        <h2 id="reader-story-title" class="reader-story-title"></h2>
+        <span id="page-counter" class="page-counter">1 / 4</span>
       </header>
 
       <main class="reader-stage">
-        <div class="story-stage">
-          <div class="story-frame">
-            <img id="page-image" src="" alt="" class="story-image">
+        <article class="reader-card">
+          <div class="reader-card__visual">
+            <img id="page-image" src="" alt="" class="story-illustration">
           </div>
-          <div id="page-text" class="page-text"></div>
-          <button type="button" id="listen-btn" class="btn btn--primary listen-btn">
-            <span aria-hidden="true">🔊</span> Listen
-          </button>
-        </div>
 
-        <div class="reader-nav">
-          <button type="button" id="prev-page-btn" class="nav-arrow" aria-label="Önceki Sayfa">&lt;</button>
-          <span id="page-indicator" class="page-indicator">Page 1 of 4</span>
-          <button type="button" id="next-page-btn" class="nav-arrow" aria-label="Sonraku Sayfa">&gt;</button>
-        </div>
+          <div class="reader-card__body">
+            <p id="page-text" class="page-text" aria-live="polite"></p>
+            <div class="reader-audio-bar">
+              <button type="button" id="listen-btn" class="btn btn--primary btn--listen">
+                <span aria-hidden="true">🔊</span> Listen
+              </button>
+            </div>
+          </div>
+        </article>
       </main>
+
+      <footer class="reader-footer">
+        <button type="button" id="prev-page-btn" class="btn btn--nav" aria-label="Previous Page">
+          &lt;
+        </button>
+        <button type="button" id="next-page-btn" class="btn btn--primary btn--nav" aria-label="Next Page">
+          &gt;
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== VIEW 3: HIDDEN ADMIN PANEL (/#admin) ==================== -->
+    <section id="view-admin" class="view" aria-label="Admin Panel" hidden>
+      <header class="admin-topbar">
+        <div class="brand">
+          <span class="brand__logo" aria-hidden="true">🛠️</span>
+          <div>
+            <h1 class="brand__title">Little Tales Admin</h1>
+            <p class="brand__subtitle">Supabase Hikaye &amp; Medya Yönetimi</p>
+          </div>
+        </div>
+        <div class="admin-topbar__actions">
+          <a href="#/" id="admin-back-kiosk" class="btn btn--soft">← Kütüphaneye Dön</a>
+          <button type="button" id="admin-logout-btn" class="btn btn--pastel-rose" hidden>Çıkış Yap</button>
+        </div>
+      </header>
+
+      <!-- Auth Gate -->
+      <div id="admin-auth-gate" class="admin-card admin-auth-card">
+        <h2>Yetkili Girişi</h2>
+        <p id="admin-config-warning" class="admin-alert" hidden>
+          Supabase yapılandırması eksik. Lütfen <code>js/config.js</code> dosyasına <code>supabaseUrl</code> ve <code>supabaseAnonKey</code> değerlerini girin.
+        </p>
+        <form id="admin-login-form" class="admin-form">
+          <label class="field">
+            <span>E-posta</span>
+            <input type="email" id="login-email" required autocomplete="username" placeholder="admin@example.com">
+          </label>
+          <label class="field">
+            <span>Şifre</span>
+            <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••">
+          </label>
+          <p id="login-error" class="form-error" hidden></p>
+          <button type="submit" id="login-submit-btn" class="btn btn--primary">Giriş Yap</button>
+        </form>
+      </div>
+
+      <!-- Authenticated Admin Workspace -->
+      <div id="admin-workspace" class="admin-workspace" hidden>
+        <div class="admin-grid">
+          <!-- Story List -->
+          <section class="admin-card">
+            <div class="admin-card__header">
+              <h2>Kayıtlı Hikayeler</h2>
+              <button type="button" id="new-story-reset-btn" class="btn btn--pastel-mint btn--sm">+ Yeni Hikaye</button>
+            </div>
+            <div id="admin-stories-list" class="admin-stories-list">
+              <!-- Populated by admin.js -->
+            </div>
+          </section>
+
+          <!-- Dynamic Story Form -->
+          <section class="admin-card">
+            <div class="admin-card__header">
+              <h2 id="story-form-heading">Yeni Hikaye Ekle</h2>
+            </div>
+            <form id="story-form" class="admin-form">
+              <input type="hidden" id="editing-story-id" value="">
+
+              <label class="field">
+                <span>Kitap Adı</span>
+                <input type="text" id="story-title-input" required placeholder="Örn: The Lion and the Mouse">
+              </label>
+
+              <label class="field">
+                <span>Kapak Resmi</span>
+                <input type="file" id="story-cover-file" accept="image/*">
+                <input type="hidden" id="story-cover-existing" value="">
+                <span id="story-cover-hint" class="field-hint"></span>
+              </label>
+
+              <div class="pages-builder-header">
+                <h3>Sayfalar</h3>
+                <button type="button" id="add-page-btn" class="btn btn--soft btn--sm">+ Sayfa Ekle</button>
+              </div>
+
+              <div id="pages-builder" class="pages-builder">
+                <!-- Dynamic Page 1, Page 2... blocks -->
+              </div>
+
+              <p id="story-form-status" class="form-status" hidden></p>
+
+              <div class="form-actions">
+                <button type="submit" id="save-story-btn" class="btn btn--primary">Hikayeyi Kaydet</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
     </section>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
   <script src="data/stories-bundle.js"></script>
   <script src="js/audio.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/admin.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

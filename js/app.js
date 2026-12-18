@@ -2,10 +2,19 @@
   'use strict';
 
   var AudioEngine = global.LittleTalesAudio;
+  var DB = global.LittleTalesDB;
+  var Admin = global.LittleTalesAdmin;
+
+  var state = {
+    stories: [],
+    currentStory: null,
+    currentPageIndex: 0
+  };
 
   var views = {
     library: document.getElementById('view-library'),
-    reader: document.getElementById('view-reader')
+    reader: document.getElementById('view-reader'),
+    admin: document.getElementById('view-admin')
   };
 
   var el = {
@@ -13,226 +22,166 @@
     randomStoryBtn: document.getElementById('random-story-btn'),
     backToLibraryBtn: document.getElementById('back-to-library-btn'),
     readerStoryTitle: document.getElementById('reader-story-title'),
+    pageCounter: document.getElementById('page-counter'),
     pageImage: document.getElementById('page-image'),
     pageText: document.getElementById('page-text'),
     listenBtn: document.getElementById('listen-btn'),
     prevPageBtn: document.getElementById('prev-page-btn'),
-    nextPageBtn: document.getElementById('next-page-btn'),
-    pageIndicator: document.getElementById('page-indicator')
+    nextPageBtn: document.getElementById('next-page-btn')
   };
-
-  var appState = {
-    catalog: [],
-    currentStory: null,
-    currentPageIndex: 0
-  };
-
-  function fetchJsonWithFallback(url, fallbackData) {
-    return fetch(url)
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .catch(function () {
-        if (fallbackData) return fallbackData;
-        throw new Error('Veri yüklenemedi: ' + url);
-      });
-  }
 
   function showView(name) {
+    AudioEngine.stop();
     Object.keys(views).forEach(function (key) {
       var active = key === name;
       views[key].hidden = !active;
+      views[key].classList.toggle('view--active', active);
     });
+    global.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function getReadyStories() {
-    return appState.catalog.filter(function (s) { return s.status === 'ready'; });
-  }
-
-  function getBundleStory(storyId) {
-    if (global.LITTLE_TALES_BUNDLE && global.LITTLE_TALES_BUNDLE.stories && global.LITTLE_TALES_BUNDLE.stories[storyId]) {
-      return global.LITTLE_TALES_BUNDLE.stories[storyId];
-    }
-    return null;
-  }
-
-  function getStoryImage(story) {
-    if (story.coverImage) return story.coverImage;
-    var bundleStory = getBundleStory(story.id);
-    if (bundleStory && bundleStory.pages && bundleStory.pages.length) return bundleStory.pages[0].image;
-    return '';
+  function isAdminRoute() {
+    var hash = (global.location.hash || '').toLowerCase();
+    var path = (global.location.pathname || '').toLowerCase();
+    return hash === '#admin' || hash === '#/admin' || path === '/admin' || path === '/admin/';
   }
 
   function renderLibrary() {
-    var stories = getReadyStories();
     el.storyGrid.innerHTML = '';
-    stories.forEach(function (story) {
-      var card = document.createElement('article');
-      card.className = 'story-card';
-      card.setAttribute('role', 'button');
-      card.setAttribute('tabindex', '0');
+    el.randomStoryBtn.disabled = state.stories.length === 0;
+
+    state.stories.forEach(function (story) {
+      var tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'story-tile';
+
+      var cover = document.createElement('div');
+      cover.className = 'story-tile__cover';
+
       var img = document.createElement('img');
-      img.src = getStoryImage(story) || '';
-      img.alt = story.title.en;
-      var title = document.createElement('h3');
-      title.textContent = story.title.en;
-      card.appendChild(img);
-      card.appendChild(title);
-      card.addEventListener('click', function () { openStory(story); });
-      card.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openStory(story);
-        }
+      img.src = story.cover_url;
+      img.alt = story.title;
+      cover.appendChild(img);
+
+      var title = document.createElement('h2');
+      title.className = 'story-tile__title';
+      title.textContent = story.title;
+
+      tile.appendChild(cover);
+      tile.appendChild(title);
+
+      tile.addEventListener('click', function () {
+        openStory(story);
       });
-      el.storyGrid.appendChild(card);
+
+      el.storyGrid.appendChild(tile);
     });
   }
 
-  function openStory(catalogEntry) {
-    var bundleStory = getBundleStory(catalogEntry.id);
-    fetchJsonWithFallback(catalogEntry.dataPath, bundleStory)
-      .then(function (storyData) {
-        appState.currentStory = storyData;
-        appState.currentPageIndex = 0;
-        showView('reader');
-        renderReaderPage();
-        playCurrentPage();
-      })
-      .catch(function (err) {
-        console.warn('Hikaye yüklenemedi: ' + err.message);
-      });
+  function playCurrentPageAudio() {
+    if (!state.currentStory) return;
+    var page = state.currentStory.pages[state.currentPageIndex];
+    if (!page) return;
+
+    AudioEngine.play({
+      text: page.text_content,
+      audioUrl: page.audio_url,
+      useAudioFile: Boolean(page.useAudioFile),
+      rate: 0.88,
+      onStart: function () {
+        el.listenBtn.classList.add('is-speaking');
+      },
+      onEnd: function () {
+        el.listenBtn.classList.remove('is-speaking');
+      }
+    });
   }
 
   function renderReaderPage() {
-    var story = appState.currentStory;
-    if (!story || !story.pages || !story.pages.length) return;
-    var index = appState.currentPageIndex;
-    var page = story.pages[index];
+    AudioEngine.stop();
+    el.listenBtn.classList.remove('is-speaking');
+
+    var story = state.currentStory;
+    var page = story.pages[state.currentPageIndex];
     var total = story.pages.length;
 
-    el.readerStoryTitle.textContent = story.title.en;
-    if (page && page.image) {
-      el.pageImage.src = page.image;
-      el.pageImage.alt = page.imageAlt || story.title.en;
-    }
+    el.readerStoryTitle.textContent = story.title;
+    el.pageCounter.textContent = (state.currentPageIndex + 1) + ' / ' + total;
+    el.pageImage.src = page.image_url;
+    el.pageImage.alt = story.title + ' - Page ' + (state.currentPageIndex + 1);
+    el.pageText.textContent = page.text_content;
 
-    var text = (page && page.sentences ? page.sentences : []).map(function (s) { return s.en; }).join(' ');
-    el.pageText.textContent = text;
+    el.prevPageBtn.disabled = state.currentPageIndex === 0;
+    el.nextPageBtn.disabled = state.currentPageIndex >= total - 1;
 
-    if (index > 0) {
-      el.prevPageBtn.hidden = false;
-    } else {
-      el.prevPageBtn.hidden = true;
-    }
-
-    if (index < total - 1) {
-      el.nextPageBtn.textContent = '>';
-      el.nextPageBtn.setAttribute('aria-label', 'Sonraku Sayfa');
-    } else {
-      el.nextPageBtn.textContent = 'Back to Library';
-      el.nextPageBtn.setAttribute('aria-label', 'Kitaplığa Dön');
-    }
-
-    el.pageIndicator.textContent = 'Page ' + (index + 1) + ' of ' + total;
+    // Sayfa açılınca otomatik ses başlat (tarayıcı engellerse Listen butonuyla çalar)
+    playCurrentPageAudio();
   }
 
-  function playCurrentPage() {
-    var story = appState.currentStory;
-    if (!story || !story.pages || !story.pages.length) return;
-    var page = story.pages[appState.currentPageIndex];
-    if (!page || !page.sentences || !page.sentences.length) return;
-
-    var items = page.sentences.map(function (s) {
-      return { text: s.en, audioUrl: s.audio || '' };
-    });
-
-    AudioEngine.playSequence(items, {
-      useAudioFile: Boolean(story.hasAudioFiles !== false),
-      rate: 1.0
-    });
-  }
-
-  function navigateTo(newIndex) {
-    AudioEngine.stop();
-    appState.currentPageIndex = newIndex;
+  function openStory(story) {
+    state.currentStory = story;
+    state.currentPageIndex = 0;
+    showView('reader');
     renderReaderPage();
-    playCurrentPage();
   }
 
-  function backToLibrary() {
+  async function refreshStories() {
+    state.stories = await DB.fetchStories();
+    renderLibrary();
+  }
+
+  async function handleRoute() {
+    if (isAdminRoute()) {
+      showView('admin');
+      await Admin.open(refreshStories);
+    } else {
+      showView('library');
+      renderLibrary();
+    }
+  }
+
+  el.randomStoryBtn.addEventListener('click', function () {
+    if (!state.stories.length) return;
+    var idx = Math.floor(Math.random() * state.stories.length);
+    openStory(state.stories[idx]);
+  });
+
+  el.backToLibraryBtn.addEventListener('click', function () {
     AudioEngine.stop();
     showView('library');
-  }
+  });
 
-  function bindEvents() {
-    if (el.randomStoryBtn) {
-      el.randomStoryBtn.addEventListener('click', function () {
-        var stories = getReadyStories();
-        if (!stories.length) return;
-        openStory(stories[Math.floor(Math.random() * stories.length)]);
-      });
-    }
+  el.listenBtn.addEventListener('click', playCurrentPageAudio);
 
-    if (el.listenBtn) {
-      el.listenBtn.addEventListener('click', function () {
-        playCurrentPage();
-      });
-    }
-
-    if (el.prevPageBtn) {
-      el.prevPageBtn.addEventListener('click', function () {
-        if (appState.currentPageIndex > 0) {
-          navigateTo(appState.currentPageIndex - 1);
-        }
-      });
-    }
-
-    if (el.nextPageBtn) {
-      el.nextPageBtn.addEventListener('click', function () {
-        var total = appState.currentStory && appState.currentStory.pages ? appState.currentStory.pages.length : 0;
-        if (total && appState.currentPageIndex < total - 1) {
-          navigateTo(appState.currentPageIndex + 1);
-        } else {
-          backToLibrary();
-        }
-      });
-    }
-
-    if (el.backToLibraryBtn) {
-      el.backToLibraryBtn.addEventListener('click', function () {
-        backToLibrary();
-      });
-    }
-  }
-
-  function init() {
-    var bundleIndex = global.LITTLE_TALES_BUNDLE ? global.LITTLE_TALES_BUNDLE.index : null;
-    fetchJsonWithFallback('data/stories/index.json', bundleIndex)
-      .then(function (data) {
-        appState.catalog = (data && data.stories) ? data.stories : [];
-        renderLibrary();
-      })
-      .catch(function (err) {
-        console.warn('Masal listesi yüklenemedi: ' + err.message);
-      });
-  }
-
-  document.addEventListener('keydown', function (e) {
-    if (views.reader.hidden) return;
-    if (e.key === 'ArrowLeft') {
-      if (el.prevPageBtn && !el.prevPageBtn.hidden) {
-        el.prevPageBtn.click();
-      }
-    } else if (e.key === 'ArrowRight') {
-      if (el.nextPageBtn) {
-        el.nextPageBtn.click();
-      }
+  el.prevPageBtn.addEventListener('click', function () {
+    if (state.currentPageIndex > 0) {
+      state.currentPageIndex--;
+      renderReaderPage();
     }
   });
 
-  bindEvents();
-  init();
+  el.nextPageBtn.addEventListener('click', function () {
+    if (state.currentStory && state.currentPageIndex < state.currentStory.pages.length - 1) {
+      state.currentPageIndex++;
+      renderReaderPage();
+    }
+  });
 
+  document.addEventListener('keydown', function (e) {
+    if (views.reader.hidden) return;
+    if (e.key === 'ArrowLeft' && !el.prevPageBtn.disabled) {
+      el.prevPageBtn.click();
+    } else if (e.key === 'ArrowRight' && !el.nextPageBtn.disabled) {
+      el.nextPageBtn.click();
+    }
+  });
+
+  global.addEventListener('hashchange', handleRoute);
+
+  async function init() {
+    await refreshStories();
+    await handleRoute();
+  }
+
+  init();
 })(window);
